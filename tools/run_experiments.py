@@ -116,7 +116,7 @@ def edge_study(kernel, data):
     detected = set(np.flatnonzero(sobel[step.shape[0] // 2]))
     geometric, _ = kernel.run("gradient", data["mono"])
     rows.append(dict(algorithm="Sobel step", peak=float(sobel.max()),
-                     columns=sorted(detected), exact_localization=expected == detected))
+                     columns=sorted(map(int, detected)), exact_localization=expected == detected))
     return rows, profiles, geometric
 
 
@@ -237,4 +237,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
