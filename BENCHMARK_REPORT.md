@@ -27,3 +27,5 @@ At 1280脳720, C++ separable Gaussian took 16.26 ms versus 38.21 ms direct. A 7�
 The 4096-level gamma LUT took 3.28 ms versus 14.20 ms for the direct power function. The maximum tested error for exponent 1/2.2 was 0.01215 near black, and ramp RMSE was 0.000161. Median and Bayer OpenCV timings use different numerical formats from the independent kernels as documented in the methodology.
 
 The raw JSON includes the full latency samples, mean, median, p95, sample standard deviation, and throughput for all 51 operation/resolution combinations. P99 and peak RSS are omitted for the reasons in the methodology. [Raw measurements](results/benchmarks.json) 路 [Methodology](docs/benchmark_methodology.md) 路 [Scaling figure](results/12-resolution-scaling.png)
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](docs/measurement_provenance.md)

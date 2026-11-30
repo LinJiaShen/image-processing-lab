@@ -24,3 +24,5 @@ All six CTest suites passed in Release and Debug on Windows. The signed-overflow
 The MIT license and NASA attribution apply. [Attribution](docs/attribution.md)
 
 Deferred work includes the separate arithmetic contract for separable fixed Gaussian, an integer streaming variant, instruction-level profiling, SIMD, local Linux/ASan verification, and physical hardware implementation and calibration. The project's evidence supports software behavior, numerical verification, host runtime and theoretical storage. [Negative results](docs/research/negative_results.md)
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](docs/measurement_provenance.md)

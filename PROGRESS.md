@@ -8,3 +8,5 @@
 | Documentation and local publication review | [Delivery report](DELIVERY_REPORT.md), [test report](TEST_REPORT.md), [attribution](docs/attribution.md) |
 
 Known issues and deferred extensions are in [limitations](docs/limitations.md). Hosted CI remains pending publication.
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](docs/measurement_provenance.md)

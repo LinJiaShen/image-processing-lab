@@ -21,3 +21,5 @@ The fixture generator derives the synthetic inputs from recorded seeds. The phot
 | [13 End-to-end ISP](13-isp-demo.png) | NASA photograph, demosaiced input and final render with metrics |
 
 [Experiment data](experiments.json) · [Release benchmark data](benchmarks.json) · [Experiment runner](../tools/run_experiments.py) · [Plotting code](../tools/plot_results.py)
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](../docs/measurement_provenance.md)

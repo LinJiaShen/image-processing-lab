@@ -108,6 +108,7 @@ Remove `--reuse-benchmarks results/benchmarks.json` to collect new Phase I timin
 
 All six CTest suites passed in Windows Release and Debug. Windows UBSan coverage was verified with a failing canary. Windows ASan and hosted Ubuntu CI remain unverified. The ISP uses simulated sensor data and simple scene-dependent white balance. The repository contains software models and theoretical storage calculations. It has no RTL, FPGA, physical throughput, power, or area measurements. [Final test report](FINAL_TEST_REPORT.md) · [Known limitations](docs/limitations.md)
 
+- [Measurement provenance and revision mapping](docs/measurement_provenance.md)
 - [Representative figure inventory](docs/readme_figures.md)
 - [Phase I report](DELIVERY_REPORT.md) and [figure index](results/INDEX.md)
 - [Phase II report](PHASE2_DELIVERY_REPORT.md) and [figure index](results/phase2/INDEX.md)

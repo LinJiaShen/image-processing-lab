@@ -22,3 +22,5 @@ The [manifest](manifest.json) records the measured source revision, hardware, bu
 | [16 Streaming architecture](figures/16-line-buffer.png) | Theoretical line-buffer control and sliding window |
 | [17 Streaming agreement](figures/17-stream-agreement.png) | Measured exact output agreement |
 | [18 Streaming storage](figures/18-stream-storage.png) | Theoretical input sample storage comparison |
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](../../docs/measurement_provenance.md)

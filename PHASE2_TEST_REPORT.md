@@ -16,3 +16,5 @@ A parallel benchmark process held the Windows runner executable during an option
 The address-sanitizer canary remains ineffective on this Windows Zig toolchain. The signed-overflow canary was rerun. Ubuntu CI is configured and unexecuted remotely. No installed WSL distribution was available.
 
 [Test entry point](tests/phase2_verify.py) · [Raw fixed evidence](results/phase2/numeric.json) · [Streaming verification](results/phase2/streaming.json)
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](docs/measurement_provenance.md)

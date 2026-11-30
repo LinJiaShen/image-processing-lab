@@ -1,6 +1,6 @@
 # Final verification and publication review
 
-The publication candidate is on local `main`, with the original Phase II delivery retained on `phase-ii`. The Phase I delivery `f03a396`, Phase I measured revision `8ece09e`, Phase II measured revision `d10c28c`, and Phase II delivery `ac2384c` are all ancestors of the candidate. The result directories, configs, license, and archived research reports retain their recorded evidence.
+This report records verification before the history rewrite. Original measurement and delivery identifiers are linked to equivalent revisions in this distribution. Archived measurements and input configurations retain their original values. [Measurement provenance](docs/measurement_provenance.md)
 
 ## Build and execution
 

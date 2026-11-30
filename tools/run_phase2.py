@@ -55,7 +55,8 @@ def main():
             text=True).strip()
     save("manifest", dict(
         commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-        baseline="f03a396", environment=env, config=config, command=["python", *command],
+        baseline="f03a396", baseline_public_revision="fa7a6fd2286fa5e65f80003974bb76476e3a643e",
+        environment=env, config=config, command=["python", *command],
         input=dict(generator="tools/generate_test_images.py", photo="examples/astronaut.png",
                    photo_sha256=hashlib.sha256(photo.read_bytes()).hexdigest()),
         raw=["numeric.json", "isp.json", "timings.json", "plot_inputs.npz"],

@@ -33,3 +33,5 @@ The repository contains independent C++ kernels for spatial filters, edge detect
 Deferred extensions include optimized box filtering, bilateral filtering, an edge-aware demosaicer, fixed-point unsharp and gamma, SIMD, multithreading, embedded benchmarks and physical hardware validation. The hosted Linux CI remains unexecuted, and local ASan was unavailable with the selected Windows toolchain. [Known limitations](docs/limitations.md)
 
 The local code license is MIT. Attribution covers the public-domain NASA photograph from scikit-image and the licenses for OpenCV, NumPy, Matplotlib, Python and the build tools. [License](LICENSE) · [Attribution](docs/attribution.md)
+
+Revision identifiers above refer to the original research history. [Measurement provenance and revision mapping](docs/measurement_provenance.md)
