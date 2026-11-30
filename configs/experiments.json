@@ -1,0 +1,12 @@
+{
+  "development_seed": 19,
+  "evaluation_seed": 2027,
+  "size": 192,
+  "noise_levels": {"gaussian": [0.02, 0.05, 0.09], "impulse": [0.02, 0.06, 0.12]},
+  "windows": [3, 5, 7],
+  "fractional_bits": [4, 8, 12, 16],
+  "accumulator_bits": [16, 24, 32],
+  "resolutions": [[640, 480], [1280, 720], [1920, 1080]],
+  "warmups": 3,
+  "repetitions": 21
+}

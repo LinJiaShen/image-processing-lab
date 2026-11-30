@@ -1,0 +1,7 @@
+{
+  "sensor": {"pattern": "RGGB", "bits": 12, "black": 64,
+             "gains": [1.25, 1, 0.78], "read_noise": 0.003, "shot": 0.002, "seed": 2027},
+  "pipeline": {"demosaic": "bilinear", "awb": "gray-world",
+               "denoise": [3, 0.8], "gamma": [0.45454545454545453, 4096],
+               "sharpen": [3, 0.8, 0.45]}
+}
