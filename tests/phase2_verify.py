@@ -51,6 +51,18 @@ class PhaseTwo(unittest.TestCase):
         y, _ = run(tie, np.array([[.5]]), (8, 4, 1, 16, 16, "nearest", "tap"))
         np.testing.assert_array_equal(np.rint(y * 255), [[1, 2]])
 
+    def test_stream(self):
+        rng = np.random.default_rng(151)
+        for shape in ((1, 1), (2, 4), (6, 8), (13, 15)):
+            for kh, kw in ((1, 1), (3, 3), (7, 5)):
+                image = rng.normal(size=shape)
+                weights = rng.normal(size=(kh, kw))
+                for border in ("zero", "replicate", "reflect"):
+                    args = (kh, kw, *weights.flat)
+                    expected, _ = KERNEL.run("correlate", image, *args, border=border)
+                    actual, _ = KERNEL.run("stream", image, *args, border=border)
+                    np.testing.assert_array_equal(actual, expected)
+
     def test_transfer_and_isolation(self):
         np.testing.assert_allclose(srgb(np.array([0., .001, .18, 1.])),
                                    [0., .01292, .4613561295, 1.], atol=1e-10)

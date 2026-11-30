@@ -1,0 +1,9 @@
+# Sequential convolution model
+
+The grayscale callback interface consumes and emits one sample at a time in row-major order. A circular buffer stores min(frame height, kernel height) complete lines. The kernel window is circular by column. Each horizontal output rotates one window column and loads only the entering column. Each new output row builds its initial window. This model can pull input as needed. An output row starts once every mapped source row it needs has arrived. Zero padding skips invalid taps and endpoint-repeating reflect or replicate resolve edge taps to resident samples. At the bottom, the last output rows use mapped resident samples and require no further reads.
+
+The visited term order matches full-frame cross-correlation. Tests cover zero, replicate and reflect, rectangular kernels and kernels larger than the input. The model currently implements float64 grayscale. It uses the same coefficient order and accumulator update as the full-frame float64 kernel. A future integer streaming variant would need the same ordered clamping and rescale contract as its fixed full-frame comparator.
+
+For a 7×7 kernel and 1920×1080 frame, seven input lines take 107,520 bytes and the window takes 392 bytes. A full grayscale input takes 16,588,800 bytes. These are theoretical sample storage figures. Coefficient storage, control indexes, validity flags, allocator overhead and the command-line adapter's frame buffers are excluded. The first output follows 7,680 input samples. Interior outputs use 49 multiplications and 49 accumulation updates. Once initialized, the window loads seven new sample slots per horizontal advance. These calculations do not describe synthesized area, cycle timing or process RSS.
+
+See the streaming JSON for exact output agreement, storage and ordering evidence and Figures 16–18 for the diagram and comparison.

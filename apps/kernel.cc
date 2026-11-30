@@ -15,6 +15,7 @@
 #include "ipl/fixed.h"
 #include "ipl/fixed_study.h"
 #include "ipl/isp.h"
+#include "ipl/streaming.h"
 
 namespace {
 using ipl::Border;
@@ -122,7 +123,7 @@ int Run(const std::vector<std::string>& args) {
         ipl::StudyFormat{Integer(arg(2)), Integer(arg(3)), Integer(arg(4)),
                          Integer(arg(5)), Integer(arg(6)), arg(7) == "truncate",
                          arg(8) == "end"});
-  } else if (op == "correlate" || op == "fixed") {
+  } else if (op == "correlate" || op == "fixed" || op == "stream") {
     kr = Integer(arg(0));
     kc = Integer(arg(1));
     const std::size_t start = fixed ? 12 : 9;
@@ -201,6 +202,14 @@ int Run(const std::vector<std::string>& args) {
     } else if (op == "separable") {
       ipl::Correlate(input, *temp, vertical, 1, kc, border);
       ipl::Correlate(*temp, output, vertical, kr, 1, border);
+    } else if (op == "stream") {
+      if (input.channels != 1)
+        throw std::invalid_argument("Stream requires grayscale");
+      std::size_t source = 0, target = 0;
+      ipl::StreamCorrelate(
+          input.rows, input.cols, weights, kr, kc, border,
+          [&] { return input.pixels.at(source++); },
+          [&](double value) { output.pixels.at(target++) = value; });
     } else if (!weights.empty()) {
       ipl::Correlate(input, output, weights, kr, kc, border);
       if (op == "gradient") {

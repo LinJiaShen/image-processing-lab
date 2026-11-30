@@ -160,4 +160,3 @@ def audit(kernel, config, photo):
     return dict(stages=stages, comparisons=comparisons, tradeoff=trade,
                 sensitivity=sensitivity, selected=selected, transfer=transfer,
                 white_balance=white_balance(kernel, cases["Held-out synthetic"][0])), galleries
-
