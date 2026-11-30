@@ -13,6 +13,7 @@
 
 #include "ipl/filters.h"
 #include "ipl/fixed.h"
+#include "ipl/fixed_study.h"
 #include "ipl/isp.h"
 
 namespace {
@@ -79,6 +80,10 @@ int Run(const std::vector<std::string>& args) {
     throw std::invalid_argument("Invalid image buffer");
   }
 
+  const bool study = op == "study";
+  std::unique_ptr<ipl::FixedStudy> fixed_study;
+  ipl::StudyStats study_stats;
+  auto variant = ipl::StudyVariant::kGolden;
   const bool fixed = op == "fixed" || op == "fixed-gaussian";
   const bool gaussian = op == "gaussian" || op == "separable" ||
                         op == "fixed-gaussian" || op == "unsharp";
@@ -95,7 +100,29 @@ int Run(const std::vector<std::string>& args) {
   const std::vector<double> sx = {-1, 0, 1, -2, 0, 2, -1, 0, 1};
   const std::vector<double> sy = {-1, -2, -1, 0, 0, 0, 1, 2, 1};
   std::unique_ptr<Image> temp;
-  if (op == "correlate" || op == "fixed") {
+  if (study) {
+    kr = Integer(arg(0));
+    kc = Integer(arg(1));
+    if ((arg(7) != "nearest" && arg(7) != "truncate") ||
+        (arg(8) != "tap" && arg(8) != "end")) {
+      throw std::invalid_argument("Unknown arithmetic policy");
+    }
+    if (arg(9) == "interior")
+      variant = ipl::StudyVariant::kInterior;
+    else if (arg(9) == "proof")
+      variant = ipl::StudyVariant::kProof;
+    else if (arg(9) == "silent")
+      variant = ipl::StudyVariant::kSilent;
+    else if (arg(9) != "golden")
+      throw std::invalid_argument("Unknown study variant");
+    for (std::size_t i = 17; i < args.size(); ++i)
+      weights.push_back(Real(args[i]));
+    fixed_study = std::make_unique<ipl::FixedStudy>(
+        input, weights, kr, kc,
+        ipl::StudyFormat{Integer(arg(2)), Integer(arg(3)), Integer(arg(4)),
+                         Integer(arg(5)), Integer(arg(6)), arg(7) == "truncate",
+                         arg(8) == "end"});
+  } else if (op == "correlate" || op == "fixed") {
     kr = Integer(arg(0));
     kc = Integer(arg(1));
     const std::size_t start = fixed ? 12 : 9;
@@ -166,7 +193,9 @@ int Run(const std::vector<std::string>& args) {
   }
   std::array<double, 3> gains{1, 1, 1};
   auto process = [&] {
-    if (fixed) {
+    if (study) {
+      study_stats = fixed_study->Run(input, output, border, variant);
+    } else if (fixed) {
       ipl::FixedCorrelate(input, output, codes, coefficients, kr, kc, fraction,
                           accumulator, border, stats);
     } else if (op == "separable") {
@@ -232,6 +261,24 @@ int Run(const std::vector<std::string>& args) {
   for (int i = 0; i < repetitions; ++i) {
     if (i) std::cerr << ',';
     std::cerr << samples[i];
+  }
+  if (study) {
+    const auto [plo, phi] = fixed_study->product_range();
+    const auto [alo, ahi] = fixed_study->prefix_range();
+    std::cerr << "],\"study\":{\"taps\":" << study_stats.taps
+              << ",\"products\":" << study_stats.products
+              << ",\"accumulators\":" << study_stats.accumulators
+              << ",\"outputs\":" << study_stats.outputs
+              << ",\"affected\":" << study_stats.affected
+              << ",\"product_min\":" << study_stats.product_min
+              << ",\"product_max\":" << study_stats.product_max
+              << ",\"prefix_min\":" << study_stats.prefix_min
+              << ",\"prefix_max\":" << study_stats.prefix_max
+              << ",\"product_range\":[" << plo << ',' << phi
+              << "],\"prefix_range\":[" << alo << ',' << ahi << "]}}\n";
+    std::cout.write(reinterpret_cast<const char*>(output.pixels.data()),
+                    output.pixels.size() * sizeof(double));
+    return std::cout ? 0 : 1;
   }
   std::cerr << "],\"overflow\":" << stats.overflow
             << ",\"saturation\":" << stats.saturation
