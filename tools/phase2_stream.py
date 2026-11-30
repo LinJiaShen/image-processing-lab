@@ -8,6 +8,7 @@ import subprocess
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 import numpy as np
 
 from lab import Kernel
@@ -17,7 +18,8 @@ from phase2_numeric import gaussian
 def figures(output, rows):
     target = output / "figures"
     target.mkdir(exist_ok=True)
-    fig, ax = plt.subplots(figsize=(9.2, 2.8))
+    fig, (ax, window) = plt.subplots(2, 1, figsize=(9.2, 4.6),
+                                    gridspec_kw={"height_ratios": [1, 1.35]})
     ax.set_axis_off()
     labels = ("Row-major input", "Circular line buffer", "Sliding tap window", "Row-major output")
     for i, label in enumerate(labels):
@@ -29,6 +31,17 @@ def figures(output, rows):
     ax.text(.5, .17, "Fill required rows → rotate entering columns → flush using mapped borders",
             ha="center", fontsize=10, color="#334155")
     ax.set_title("Sequential grayscale convolution", fontweight="bold")
+    window.set(xlim=(0, 9.6), ylim=(0, 3), aspect="equal")
+    window.set_axis_off()
+    for row in range(3):
+        for col in range(7):
+            fill = "#b5e0dc" if col == 4 else "#f1f5f9"
+            window.add_patch(Rectangle((col, row), 1, 1, fc=fill, ec="#b2bdc9"))
+    window.add_patch(Rectangle((1, 0), 3, 3, fill=False, ec="#64748b", ls="--", lw=2))
+    window.add_patch(Rectangle((2, 0), 3, 3, fill=False, ec="#007d86", lw=2))
+    window.text(5.4, 1.5, "One new column loaded per step", ha="left", va="center", fontsize=8)
+    window.set_title("3x3 window moving one column right", fontsize=10)
+    fig.tight_layout()
     fig.savefig(target / "16-line-buffer.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
     selected = [r for r in rows if r["kernel"] == 7 and r["border"] == "reflect"]
