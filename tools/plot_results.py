@@ -196,4 +196,3 @@ def figures(output, data, benchmarks, filtered, bayer, profiles, geometric,
               natural_stages["Output RGB"])],
             "End-to-end ISP on a natural image", 3, 13, "isp-demo",
             "Eileen Collins photograph courtesy of NASA, via scikit-image. The sensor input is simulated.")
-

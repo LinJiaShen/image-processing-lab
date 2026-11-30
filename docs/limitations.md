@@ -1,0 +1,10 @@
+# Limitations and deferred work
+
+- The sensor is synthetic. It has a simple independent Gaussian read and signal-dependent approximation, with no optical response, lens shading, analog noise correlations, or real RAW container support.
+- The two interpolators exhibit aliasing and false color at high spatial frequencies. Valid-sample extension differs from OpenCV at image borders.
+- Gray World and White Patch can alter intentionally colored scenes. The matrix demonstrates linear mixing with no calibration measurements.
+- Generic gamma and sRGB produce different midtones. Rendered versus sRGB reference scores include the transfer and exposure differences.
+- Float64 buffers and subprocess communication favor reproducibility and numerical inspection over embedded deployment. Reported kernel runtime excludes this boundary.
+- Kernels accept odd dimensions through 127. The median has per-pixel selection work. SIMD, parallel kernels, integral box filtering, bilateral filtering, edge-aware demosaicing, fixed-point unsharp and gamma, and embedded benchmarking are deferred.
+- Fixed-point study uses unsigned 8-bit input/output and signed fixed coefficients. Per-add clipping is a chosen arithmetic contract. Hardware with wider, wraparound, or end-only saturation will differ.
+- The checked-in Ubuntu workflow is prepared for GitHub Actions. Windows Release and Debug UBSan were verified locally. The Windows Zig address-sanitizer canary did not detect the intentional out-of-bounds write. Hosted Ubuntu execution is pending.

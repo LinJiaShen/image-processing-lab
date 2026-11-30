@@ -82,4 +82,3 @@ def benchmark(kernel, config):
             rows.append(dict(algorithm=name, width=width, height=height,
                              **snapshot(samples, width * height)))
     return dict(metadata=metadata, rows=rows)
-
