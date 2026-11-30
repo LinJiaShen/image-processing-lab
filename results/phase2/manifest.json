@@ -1,0 +1,90 @@
+{
+  "commit": "d10c28ca242f9b51e3bec1bd2da60326c2e6b7b0",
+  "baseline": "f03a396",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "compiler": "Clang-22.1.8",
+    "flags": "-O3 -DNDEBUG",
+    "build": "Release",
+    "python": "3.12.4",
+    "numpy": "2.5.3",
+    "opencv": "4.14.0",
+    "threads": 1,
+    "cpu": "AMD Ryzen 7 5700X3D 8-Core Processor"
+  },
+  "config": {
+    "development_seed": 19,
+    "evaluation_seed": 2027,
+    "input_bits": [
+      8,
+      10,
+      12
+    ],
+    "fractional_bits": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "coefficient_guard_bits": [
+      3,
+      5
+    ],
+    "accumulator_bits": [
+      16,
+      24,
+      32,
+      64
+    ],
+    "benchmark_resolutions": [
+      [
+        640,
+        480
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "warmups": 3,
+    "repetitions": 21,
+    "crop_size": 24,
+    "rmse_tolerance": 0.002,
+    "denoise_sigma": [
+      0,
+      0.6,
+      1.1
+    ],
+    "sharpen_strength": [
+      0,
+      0.35,
+      0.75
+    ]
+  },
+  "command": [
+    "python",
+    "tools/run_phase2.py",
+    "--kernel",
+    "build-repro/ipl_kernel.exe",
+    "--output",
+    "results/phase2",
+    "--measure-only"
+  ],
+  "input": {
+    "generator": "tools/generate_test_images.py",
+    "photo": "examples/astronaut.png",
+    "photo_sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+  },
+  "raw": [
+    "numeric.json",
+    "isp.json",
+    "timings.json",
+    "plot_inputs.npz"
+  ],
+  "metrics": "Peak-one RMSE/MAE/PSNR and mean channel-wise SSIM. Prefix extrema include zero and pre-clip candidate sums. Clipping rates count events over eligible taps or output samples."
+}

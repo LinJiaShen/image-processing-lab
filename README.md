@@ -6,6 +6,19 @@ A C++17 research lab for implementing image kernels, testing their numerical con
 
 The integer sweep reproduced **98,304 of 98,304** output codes and all event counters with an independent Python implementation. The separable 7×7 Gaussian was **2.35× faster** than the direct C++ implementation at 1280×720. Median filtering raised PSNR from **17.79 to 44.89 dB** at 6% salt-and-pepper corruption on the evaluation scene.
 
+## Phase II research
+
+The local `phase-ii` branch adds a 192-configuration precision sweep, independent worst-case verification, fixed-point optimization ablations, transfer-matched ISP evaluation, and a grayscale line-buffer model. The silent fixed path preserved exact codes and ran in 51.49 ms versus 138.79 ms for the remeasured Phase I path at 1280?720. The held-out NASA render reached 22.17 dB in a matched sRGB comparison, below the 24.57 dB black-corrected demosaic. [Phase II delivery](PHASE2_DELIVERY_REPORT.md) ? [18 figures and raw data](results/phase2/INDEX.md)
+
+After the Release build below, reproduce Phase II using the existing environment. The original measurement command used `--measure-only` and invoked the plotting script afterward. These commands put new evidence under the ignored work directory.
+
+```powershell
+.venv/Scripts/python tools/run_phase2.py --kernel build/ipl_kernel.exe --output work/phase2-reproduced
+.venv/Scripts/python tools/phase2_stream.py --kernel build/ipl_kernel.exe --output work/phase2-reproduced
+```
+
+On Linux or macOS, use the activated environment's `python` and `build/ipl_kernel`. To regenerate Figures 01?15 from archived raw evidence, run `python tools/plot_phase2.py results/phase2` (or point it at a copy to keep the archived PNGs untouched).
+
 ## Build and run
 
 Use Python 3.12, CMake 3.20 or later, and a C++17 compiler. Run the commands from the repository root.
