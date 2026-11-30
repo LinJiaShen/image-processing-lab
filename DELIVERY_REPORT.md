@@ -27,7 +27,8 @@ The repository contains independent C++ kernels for spatial filters, edge detect
 | `b31fe88` | Design, risks and numerical contracts |
 | `8ece09e` | Source, tests, CI, and benchmark driver |
 | `650565e` | Experiment result serialization correction |
-| Delivery commit | Pinned dependencies, verified Windows sanitizer selection, measurements, figures, documentation and publication review |
+| `9bbd33a` | Pinned dependencies, measurements, figures, documentation and publication review |
+| `5fa3ba3` and verification notes | Windows sanitizer flags and clean reproduction evidence |
 
 Deferred extensions include optimized box filtering, bilateral filtering, an edge-aware demosaicer, fixed-point unsharp and gamma, SIMD, multithreading, embedded benchmarks and physical hardware validation. The hosted Linux CI remains unexecuted, and local ASan was unavailable with the selected Windows toolchain. [Known limitations](docs/limitations.md)
 
