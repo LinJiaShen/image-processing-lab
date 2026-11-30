@@ -26,7 +26,12 @@ bool Contains(Range outer, Range inner) {
 
 FixedStudy::FixedStudy(const Image& input, const std::vector<double>& kernel,
                        int rows, int cols, StudyFormat format)
-    : format_(format), rows_(rows), cols_(cols) {
+    : format_(format),
+      input_rows_(input.rows),
+      input_cols_(input.cols),
+      input_channels_(input.channels),
+      rows_(rows),
+      cols_(cols) {
   ValidateKernel(rows, cols, kernel.size());
   if (format.input_bits < 8 || format.input_bits > 12) {
     throw std::invalid_argument("Input width must be in [8, 12]");
@@ -139,8 +144,10 @@ StudyStats FixedStudy::Process(const Image& in, Image& out,
 
 StudyStats FixedStudy::Run(const Image& in, Image& out, Border border,
                            StudyVariant variant) const {
-  if (in.pixels.size() != pixels_.size() || out.rows != in.rows ||
-      out.cols != in.cols || out.channels != in.channels) {
+  if (in.rows != input_rows_ || in.cols != input_cols_ ||
+      in.channels != input_channels_ || out.rows != input_rows_ ||
+      out.cols != input_cols_ || out.channels != input_channels_ ||
+      out.pixels.size() != pixels_.size()) {
     throw std::invalid_argument("Incompatible fixed-study image shape");
   }
   if (variant == StudyVariant::kGolden)

@@ -51,6 +51,9 @@ class FixedStudy {
   StudyStats Process(const Image& shape, Image& output, Border border) const;
 
   StudyFormat format_;
+  int input_rows_;
+  int input_cols_;
+  int input_channels_;
   int rows_;
   int cols_;
   int peak_;
