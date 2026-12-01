@@ -5,7 +5,7 @@
 - `tools/lab.py` owns image I/O, color-domain conversion, ISP sequencing and metrics. OpenCV decodes BGR and the adapter reverses it to RGB. NumPy fixtures and sensor noise are seeded.
 - `apps/kernel.cc` is the transport layer. It reads finite binary64 samples, validates parameters, prepares buffers, dispatches kernels and returns binary64 samples on stdout and JSON diagnostics on stderr. The Python transport is little-endian and the native runner uses host byte order. Use a little-endian host.
 - `include/ipl/image.h` owns interleaved row-major storage with one or three channels. Coordinates are zero-based. Operators retain signed floating responses when applicable. PNG encoding clips to [0,1].
-- `src/filters.cc` and `src/isp.cc` implement independent spatial and Bayer operations. `src/fixed.cc` is the Phase I contract. `src/fixed_study.cc` shares one ordered arithmetic operator across golden, interior, proof and silent variants. `src/streaming.cc` independently schedules grayscale float64 correlation through callbacks and limited line storage.
+- `src/filters.cc` and `src/isp.cc` implement independent spatial and Bayer operations. `src/fixed.cc` is the baseline study contract. `src/fixed_study.cc` shares one ordered arithmetic operator across golden, interior, proof and silent variants. `src/streaming.cc` independently schedules grayscale float64 correlation through callbacks and limited line storage.
 
 ## Contracts
 

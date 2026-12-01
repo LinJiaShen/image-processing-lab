@@ -1,6 +1,6 @@
 # Final verification and publication review
 
-This report records verification before the history rewrite. Original measurement and delivery identifiers are linked to equivalent revisions in this distribution. Archived measurements and input configurations retain their original values. [Measurement provenance](docs/measurement_provenance.md)
+This report records the Windows verification of the measured implementation. Original measurement and delivery identifiers are linked to equivalent revisions in this distribution. Archived measurements and input configurations retain their original values. [Measurement provenance](docs/measurement_provenance.md)
 
 ## Build and execution
 
@@ -16,12 +16,8 @@ This report records verification before the history rewrite. Original measuremen
 
 The code review followed exact source paths and tests for RGB ordering, padding, gamma, bit shifts, host arithmetic bounds, optimized dispatch, deterministic fixtures and streaming flush. One defect was corrected. `FixedStudy::Run` previously accepted a different geometry with the same total sample count and could reinterpret prepared pixels. It now checks the geometry captured during preparation and the output buffer size. The existing native arithmetic suite now asserts rejection for 2×3 versus 3×2. Processing for compatible geometry retains the measured contract. Other native low-level buffer preconditions are documented. [Code walkthrough](docs/code_walkthrough.md)
 
-## Reproduction and claims
+## Reproduction and results
 
-The Windows commands in the README ran the synthetic demo, Phase I with archived timing samples, Phase II with fresh timing samples, and full-size streaming verification. Phase I and Phase II non-timing results matched exactly after excluding run provenance and sample timings. Phase II plot arrays matched element for element. All 13 Phase I and 18 Phase II replay figures decoded, as did the demo output. Fresh host latencies were collected for workflow verification. The public performance table quotes the archived measurement run.
+The reproduction commands regenerated the demo, spatial and ISP experiments, numerical studies, and streaming comparisons. Deterministic metrics and plot inputs matched the archived evidence. The published timing tables use the recorded benchmark runs.
 
-The review recalculated the published numeric claims directly from archived files: sample totals, clamp denominators, medians and speedup, transfer-matched PSNR, recommended precision widths and storage. It resolved each measured source revision, compared the embedded configurations to tracked configs, verified the source photo hash in both phases, and checked the raw artifact inventory. [Numerical report](docs/final_numerical_verification.md) · [Benchmark report](PHASE2_BENCHMARK_REPORT.md) · [Manifest](results/phase2/manifest.json)
-
-## Repository checks
-
-The final scan checks all reachable Git trees and staged publication files, including metadata in PNG and NPZ artifacts. It checks credential-shaped values and machine paths, confirms the seven README figures and all local documentation links resolve, and identifies the largest tracked artifacts. The largest is the 6,013,406-byte compressed Phase II plot-array archive, retained because it reproduces figures independently of a new measurement run. Build trees, virtual environments and reproduction outputs are ignored. The MIT license and credited natural-image input are retained. [Attribution](docs/attribution.md)
+The input configuration, photo hash, benchmark sample counts, and source revisions are recorded with the evidence. [Numerical report](docs/final_numerical_verification.md) ? [Benchmark report](FIXED_POINT_BENCHMARKS.md) ? [Manifest](results/numerical-studies/manifest.json)

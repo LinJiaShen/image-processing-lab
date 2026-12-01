@@ -103,8 +103,9 @@ def plot(root):
     stages = ("Phase I fixed", "golden", "interior", "proof", "silent")
     mid = {r["variant"]: r for r in benchmark if r["width"] == 1280}
     fig, ax = plt.subplots(figsize=(7.2, 4))
-    ax.barh(stages, [mid[s]["median_ms"] for s in stages])
-    ax.scatter([mid[s]["p95_ms"] for s in stages], stages, marker="|", color="black", label="P95")
+    labels = ["Baseline fixed" if s == stages[0] else s for s in stages]
+    ax.barh(labels, [mid[s]["median_ms"] for s in stages])
+    ax.scatter([mid[s]["p95_ms"] for s in stages], labels, marker="|", color="black", label="P95")
     ax.invert_yaxis()
     ax.set(xlabel="Runtime (ms)", title="Release latency at 1280×720")
     ax.legend()
@@ -124,7 +125,7 @@ def plot(root):
     for v in stages:
         rows = [r for r in benchmark if r["variant"] == v]
         ax.plot([r["width"] * r["height"] / 1e6 for r in rows],
-                [r["mpix_s"] for r in rows], "o-", label=v)
+                [r["mpix_s"] for r in rows], "o-", label="Baseline fixed" if v == stages[0] else v)
     ax.set(xlabel="Resolution (MPix)", ylabel="Throughput (MPix/s)", title="Optimization ablation and scaling")
     ax.legend(ncols=2)
     finish(fig, "08-optimization-ablation", "Interior adds contiguous valid taps; proof elides provably inert clamps; silent drops diagnostics.")
@@ -132,7 +133,8 @@ def plot(root):
     fig, ax = plt.subplots(figsize=(7, 4))
     for v in stages:
         rows = [r for r in timings if r["variant"] == v and r["width"] == 1280]
-        ax.plot([r["median_ms"] for r in rows], [r["rmse"] for r in rows], "o-", label=v)
+        ax.plot([r["median_ms"] for r in rows], [r["rmse"] for r in rows], "o-",
+                label="Baseline fixed" if v == stages[0] else v)
         if v == "silent":
             for r in rows:
                 ax.annotate(f"F={r['format'][2]}", (r["median_ms"], r["rmse"]),
@@ -145,7 +147,7 @@ def plot(root):
     fig, ax = plt.subplots(figsize=(8, 4))
     scenes = list(isp["comparisons"])
     keys = ("phase1_demosaic", "phase1_native_render", "matched_render")
-    labels = ("Demosaic in sRGB", "Phase I native display", "Final matched sRGB")
+    labels = ("Demosaic in sRGB", "Original display transfer", "Final matched sRGB")
     for i, (key, label) in enumerate(zip(keys, labels)):
         ax.bar(np.arange(len(scenes)) + .24 * (i - 1),
                [isp["comparisons"][s][key]["psnr_db"] for s in scenes], .23, label=label)

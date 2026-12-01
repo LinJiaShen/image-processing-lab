@@ -1,11 +1,11 @@
-# Phase II evidence inventory
+# Numerical studies and ISP ablations
 
-The [manifest](manifest.json) records the measured source revision, hardware, build, command, seeds, photo hash, configurations and metric definitions. [Streaming evidence](streaming.json) has its own source revision and command. Phase I artifacts are held in the parent directory. [Numeric](numeric.json), [timings](timings.json), [ISP](isp.json), and [plot arrays](plot_inputs.npz) retain all cases, including degraded results. See the [README](../../README.md) for reproduction.
+The [manifest](manifest.json) records the measured source revision, hardware, build, command, seeds, photo hash, configurations and metric definitions. [Streaming evidence](streaming.json) has its own source revision and command. [Spatial filtering and ISP results](../INDEX.md) are indexed separately. [Numeric](numeric.json), [timings](timings.json), [ISP](isp.json), and [plot arrays](plot_inputs.npz) retain all cases, including degraded results. See the [README](../../README.md) for reproduction.
 
 | Figure | Evidence |
 |---|---|
 | [01 Design space](figures/01-design-space.png) | Gaussian RMSE over depth, fraction and accumulator width |
-| [02 Fractional precision](figures/02-fractional-precision.png) | RMSE against frozen tolerance with 64-bit accumulation |
+| [02 Fractional precision](figures/02-fractional-precision.png) | RMSE against evaluation threshold with 64-bit accumulation |
 | [03 Clipping rate](figures/03-clipping-rate.png) | Per-tap denominator, 12-bit inputs |
 | [04 Accumulator bounds](figures/04-accumulator-bounds.png) | Theoretical intervals and measured adversarial endpoints |
 | [05 Error distribution](figures/05-error-distribution.png) | Signed error histograms and held-out error map |
